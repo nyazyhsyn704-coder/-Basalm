@@ -1,0 +1,151 @@
+{
+  "name": "My workflow 57",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "تو یک دستیار  هستی که میتونی. قیمت روز معصولات با سلام به من بدی با استفاده  از  ابزار HTTP میتونی به من بدی وقتی  من سوال میپرسم قیمت یک‌معصول تو جواب از ابزار میگره و نتیچه  به من میدی"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        176,
+        624
+      ],
+      "id": "d38c4dcc-75d4-4c54-8f3f-81f6eef66407",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        112,
+        816
+      ],
+      "id": "2d6b0d14-393f-48b8-9b13-7c4a5dd5bb39",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ri5PARa0ob2g8rka",
+          "name": "Google Gemini(PaLM) Api account 18"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        816
+      ],
+      "id": "6db16dbe-48e0-42a3-b8a4-dfea3f9b7843",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://search.basalam.com/ai-engine/api/v2.0/product/search",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', `کلید واژه  جست و جو  `, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        368,
+        816
+      ],
+      "id": "fba73031-1d48-40d2-bf7c-da56adc2db3b",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        16,
+        640
+      ],
+      "id": "91b4677c-9b3d-44c4-a093-303417919eb5",
+      "name": "When chat message received",
+      "webhookId": "409f8ec6-bdfa-426c-821e-f13e6db48d18"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d0007547-c9d3-4ce4-b955-53ed2cdab7cc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "448065e34540d4c6676129e8b32625497853b085f97d20cea03e4f33a3bcc698"
+  },
+  "id": "S2ZkCjpaycndjUdP",
+  "tags": []
+}
